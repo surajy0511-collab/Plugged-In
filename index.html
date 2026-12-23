@@ -225,6 +225,10 @@ header{
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 @media(max-width:1080px){
+  /* mobile & tablet: no arrow glyphs beside buttons/links, text centred */
+  .arr{display:none!important}
+  .btn{justify-content:center;text-align:center}
+  .nav .cta{display:inline-flex;align-items:center;justify-content:center;text-align:center}
   .hero-split{grid-template-columns:1fr;gap:8px}
   .hero-copy{max-width:640px}
   .hero h1{font-size:clamp(52px,9vw,92px)}
@@ -370,7 +374,7 @@ footer{background:var(--black);color:#8a8a8a;border-top:1px solid #242424}
       <a href="#price">price</a>
       <a href="#why-us">why us</a>
     </nav>
-    <a class="cta magnetic" href="https://www.instagram.com/getpluggedin__/" target="_blank" rel="noopener">dm to start ↗</a>
+    <a class="cta magnetic" href="https://www.instagram.com/getpluggedin__/" target="_blank" rel="noopener">dm to start <span class="arr">↗</span></a>
   </div>
 </header>
 
@@ -396,7 +400,7 @@ footer{background:var(--black);color:#8a8a8a;border-top:1px solid #242424}
         <p class="hero-price"><span class="from">websites<br>from</span><span class="amount">₹1,999</span><span class="per">/ year</span></p>
         <div class="hero-ctas">
           <a class="btn btn-w magnetic" href="https://www.instagram.com/getpluggedin__/" target="_blank" rel="noopener">get my website <span class="arr">↗</span></a>
-          <a class="btn btn-o magnetic" href="#what">what we do ↓</a>
+          <a class="btn btn-o magnetic" href="#what">what we do <span class="arr">↓</span></a>
         </div>
         <p class="hero-note">dm <a href="https://www.instagram.com/getpluggedin__/" target="_blank" rel="noopener">@getpluggedin__</a> or whatsapp <a href="https://wa.me/917676058748" target="_blank" rel="noopener">+91 76760 58748</a></p>
       </div>
@@ -438,7 +442,7 @@ footer{background:var(--black);color:#8a8a8a;border-top:1px solid #242424}
                 <span class="k">welcome in</span>
                 <h3>your business,<br>looking sharp.</h3>
                 <p>Services, photos, timings, location — everything a customer needs, one tap away.</p>
-                <div class="mock-cta"><span class="pill" id="mockPill">book / order / enquire →</span><span class="ghost">see timings</span></div>
+                <div class="mock-cta"><span class="pill" id="mockPill">book / order / enquire <span class="arr">→</span></span><span class="ghost">see timings</span></div>
                 <div class="mock-tiles">
                   <div><b>● open now</b><span>till 10 pm today</span></div>
                   <div><b>menu &amp; prices</b><span>always up to date</span></div>
@@ -467,10 +471,10 @@ footer{background:var(--black);color:#8a8a8a;border-top:1px solid #242424}
               <span class="k">yourbusiness.com</span>
               <h4>book in<br>two taps.</h4>
               <p>No app to download. Just your link, working on every phone.</p>
-              <div class="phone-btn">book now →</div>
+              <div class="phone-btn">book now <span class="arr">→</span></div>
               <div class="phone-rows">
                 <div>today <span>open till 10 pm</span></div>
-                <div>directions <span>4 min away →</span></div>
+                <div>directions <span>4 min away <span class="arr">→</span></span></div>
               </div>
             </div></div></div>
 
@@ -484,7 +488,7 @@ footer{background:var(--black);color:#8a8a8a;border-top:1px solid #242424}
             </div></div>
 
             <div class="obj obj-chip-a"><span class="card chip" style="display:inline-block"><span class="cdot"></span>live on your domain</span></div>
-            <div class="obj obj-chip-b"><span class="card chip dark" style="display:inline-block">open 24 / 7 ↗</span></div>
+            <div class="obj obj-chip-b"><span class="card chip dark" style="display:inline-block">open 24 / 7 <span class="arr">↗</span></span></div>
 
           </div>
         </div>
@@ -600,9 +604,9 @@ footer{background:var(--black);color:#8a8a8a;border-top:1px solid #242424}
     <a class="wordmark" href="#top">plugged in<span class="dash"></span></a>
     <span class="mono" style="font-size:11px;letter-spacing:.2em;text-transform:uppercase">your business, but online.</span>
     <span style="display:flex;gap:22px;flex-wrap:wrap">
-      <a class="mono" style="font-size:11px;letter-spacing:.2em;text-transform:uppercase" href="https://www.instagram.com/getpluggedin__/" target="_blank" rel="noopener">instagram ↗</a>
-      <a class="mono" style="font-size:11px;letter-spacing:.2em;text-transform:uppercase" href="https://wa.me/917676058748" target="_blank" rel="noopener">whatsapp +91 76760 58748 ↗</a>
-      <a class="mono" style="font-size:11px;letter-spacing:.2em;text-transform:uppercase" href="#top">back to top ↑</a>
+      <a class="mono" style="font-size:11px;letter-spacing:.2em;text-transform:uppercase" href="https://www.instagram.com/getpluggedin__/" target="_blank" rel="noopener">instagram <span class="arr">↗</span></a>
+      <a class="mono" style="font-size:11px;letter-spacing:.2em;text-transform:uppercase" href="https://wa.me/917676058748" target="_blank" rel="noopener">whatsapp +91 76760 58748 <span class="arr">↗</span></a>
+      <a class="mono" style="font-size:11px;letter-spacing:.2em;text-transform:uppercase" href="#top">back to top <span class="arr">↑</span></a>
     </span>
   </div>
 </footer>
@@ -761,19 +765,37 @@ function sceneLoop(now){
 }
 requestAnimationFrame(sceneLoop);
 
-/* gentle scroll parallax on the whole scene */
+/* gentle scroll parallax on the whole scene, with a scroll fade.
+   Desktop fades as the hero scrolls away. On mobile/tablet the layout
+   stacks, so the scene starts below the fold: fading by page scroll
+   would dim it before it is even reached. There the fade is based on
+   the scene's own position instead — it stays fully opaque while it
+   arrives and while you interact with it, and only fades in the last
+   moment, as its bottom edge leaves the top of the viewport. */
 var heroTick = false;
-window.addEventListener("scroll", function(){
+function updateSceneFade(){
+  heroTick = false;
+  if(reduced){ scene.style.opacity = ""; scene.style.transform = ""; return; }
+  var y = window.scrollY;
+  scene.style.transform = "translateY("+clamp(y*.07,0,30)+"px)";
+  if(window.innerWidth <= 1080){
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var fadeZone = Math.max(120, vh*.2);
+    var o = clamp(scene.getBoundingClientRect().bottom / fadeZone, 0, 1);
+    scene.style.opacity = (o*o*(3-2*o)).toFixed(3);
+  } else if(y < window.innerHeight*1.2){
+    scene.style.opacity = Math.max(0, 1 - y/(window.innerHeight*1.05));
+  } else {
+    scene.style.opacity = "0";
+  }
+}
+function queueSceneFade(){
   if(heroTick) return; heroTick = true;
-  requestAnimationFrame(function(){
-    heroTick = false;
-    var y = window.scrollY;
-    if(y < window.innerHeight*1.2 && !reduced){
-      scene.style.transform = "translateY("+Math.min(y*.07,30)+"px)";
-      scene.style.opacity = Math.max(0, 1 - y/(window.innerHeight*1.05));
-    }
-  });
-},{passive:true});
+  requestAnimationFrame(updateSceneFade);
+}
+window.addEventListener("scroll", queueSceneFade, {passive:true});
+window.addEventListener("resize", queueSceneFade);
+updateSceneFade();
 
 /* ---------- hero: address bar types your domain ---------- */
 var typedEl = document.getElementById("typed");
